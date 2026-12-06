@@ -1,0 +1,9 @@
+{
+  "name": "News Card Maker Pro",
+  "short_name": "News Card Maker",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#11100e",
+  "theme_color": "#11100e",
+  "description": "Offline news card design studio"
+}
