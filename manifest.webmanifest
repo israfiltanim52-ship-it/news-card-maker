@@ -1,9 +1,12 @@
 {
-  "name": "News Card Maker Pro",
+  "name": "News Card Maker — Creative News Studio",
   "short_name": "News Card Maker",
-  "start_url": "./index.html",
+  "description": "বাংলা সংবাদমাধ্যমের জন্য প্রিমিয়াম নিউজ কার্ড ডিজাইন স্টুডিও",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#11100e",
-  "theme_color": "#11100e",
-  "description": "Offline news card design studio"
+  "background_color": "#0d0e10",
+  "theme_color": "#10100f",
+  "lang": "bn",
+  "icons": []
 }
