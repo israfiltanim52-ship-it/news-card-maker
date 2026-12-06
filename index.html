@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171717">
+<title>News Card Maker</title>
+<style>
+:root{--bg:#111;--panel:#1d1d1d;--gold:#c6a04a;--white:#fff;--muted:#aaa}
+*{box-sizing:border-box}body{margin:0;background:#111;color:#fff;font-family:system-ui,"Noto Sans Bengali",sans-serif}
+header{position:sticky;top:0;z-index:5;background:#171717;border-bottom:1px solid #38322a;padding:13px 16px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:800;letter-spacing:.2px}.brand span{color:var(--gold)}.tag{font-size:11px;color:#cdb77e}
+main{max-width:1100px;margin:auto;padding:18px 14px 90px}.hero{padding:22px;border:1px solid #594a2b;border-radius:18px;background:linear-gradient(135deg,#292319,#171717 65%);margin-bottom:20px}
+h1{font-size:25px;margin:0 0 8px}.hero p{margin:0;color:#c8c1b2;font-size:14px;line-height:1.6}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:22px 0 12px}.section-title h2{font-size:18px;margin:0}.count{font-size:12px;color:var(--gold)}
+.categories{display:flex;gap:8px;overflow:auto;padding-bottom:6px}.chip{white-space:nowrap;border:1px solid #51452d;color:#e9d8ac;background:#211d15;border-radius:30px;padding:8px 13px;font-size:13px;cursor:pointer}.chip.active{background:var(--gold);color:#171717;font-weight:700}
+.templates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.template{background:#1d1d1d;border:1px solid #393939;border-radius:14px;padding:9px;cursor:pointer;text-align:left;color:#fff}.template.selected{border:2px solid var(--gold);padding:8px}.thumb{aspect-ratio:4/5;border-radius:9px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:12px;position:relative}.thumb .kicker{font-size:10px;font-weight:800;letter-spacing:1px}.thumb .headline{font-size:20px;line-height:1.25;font-weight:900;z-index:1}.thumb .foot{font-size:9px;z-index:1}.thumb.red{background:linear-gradient(145deg,#a40d18,#23070a)}.thumb.gold{background:linear-gradient(145deg,#e5c56e,#382a0e);color:#16120a}.thumb.blue{background:linear-gradient(145deg,#0b416a,#081624)}.thumb.light{background:#f3f0e8;color:#171717}.thumb.dark{background:linear-gradient(145deg,#292929,#050505);border:1px solid #766039}.photo-placeholder{position:absolute;inset:28% 0 22%;background:linear-gradient(135deg,#555,#222);opacity:.65}.template-name{font-size:13px;font-weight:700;margin:9px 2px 2px}.template small{color:#aaa;margin-left:2px}
+.panel{background:#1b1b1b;border:1px solid #393939;border-radius:16px;padding:15px;margin-top:18px}.panel h2{font-size:18px;margin:0 0 14px}.editor-grid{display:grid;grid-template-columns:1fr;gap:16px}.field{margin-bottom:12px}.field label{display:block;font-size:12px;color:#d8c99f;margin-bottom:6px}.field input,.field textarea{width:100%;background:#101010;border:1px solid #4b463a;border-radius:9px;color:#fff;padding:11px;font:inherit;font-size:14px}.field textarea{min-height:75px;resize:vertical}.field input[type=file]{font-size:12px}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:0;border-radius:10px;padding:11px 15px;font-weight:750;cursor:pointer}.primary{background:var(--gold);color:#171717}.secondary{background:#303030;color:#fff;border:1px solid #555}.preview-wrap{background:#0b0b0b;border-radius:13px;padding:10px;display:flex;justify-content:center}.canvas-holder{width:min(100%,360px)}canvas{width:100%;height:auto;display:block;border-radius:5px;background:#222}.hint{font-size:12px;color:#aaa;line-height:1.6;margin-top:10px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#171717;border-top:1px solid #39332a;display:flex;justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom));z-index:8}
+nav button{background:none;border:0;color:#bcbcbc;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}nav b{font-size:18px;color:var(--gold)}
+@media(min-width:760px){main{padding:24px}.templates{grid-template-columns:repeat(4,minmax(0,1fr))}.editor-grid{grid-template-columns:1fr 1fr}.hero{padding:30px}.hero h1{font-size:32px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">NEWS <span>CARD MAKER</span></div><div class="tag">আপনার সংবাদ, আপনার ডিজাইন</div></div><div style="color:#c6a04a;font-size:12px">FREE STUDIO</div></header>
+<main>
+<section class="hero"><h1>নিউজ কার্ড তৈরি করুন</h1><p>ডিজাইন বেছে নিন, নিজের খবর ও ছবি বসান, তারপর এক ক্লিকে কার্ড ডাউনলোড করুন।</p></section>
+<div class="section-title"><h2>ডিজাইন ক্যাটাগরি</h2><span class="count">প্রথম সংস্করণ · ৬টি নমুনা</span></div>
+<div class="categories" id="categories">
+<button class="chip active" data-cat="সব">সব</button><button class="chip" data-cat="ব্রেকিং">ব্রেকিং</button><button class="chip" data-cat="জাতীয়">জাতীয়</button><button class="chip" data-cat="স্থানীয়">স্থানীয়</button><button class="chip" data-cat="খেলাধুলা">খেলাধুলা</button><button class="chip" data-cat="শোক">শোক সংবাদ</button>
+</div>
+<div class="templates" id="templates"></div>
+<section class="panel" id="editor">
+<h2>নিউজ কার্ড এডিটর</h2>
+<div class="editor-grid">
+<div>
+<div class="field"><label>নিউজের শিরোনাম</label><textarea id="headline">আপনার সংবাদ শিরোনাম এখানে লিখুন</textarea></div>
+<div class="field"><label>সংবাদের সংক্ষিপ্ত বিবরণ</label><textarea id="summary">সংবাদের গুরুত্বপূর্ণ তথ্য এখানে লিখুন।</textarea></div>
+<div class="field"><label>সাংবাদিকের নাম</label><input id="reporter" value="নিজস্ব প্রতিবেদক"></div>
+<div class="field"><label>নিউজ পোর্টালের নাম</label><input id="portal" value="আপনার নিউজ পোর্টাল"></div>
+<div class="field"><label>পোর্টালের লোগো / ছবি</label><input id="logo" type="file" accept="image/*"></div>
+<div class="field"><label>সংবাদের মূল ছবি</label><input id="photo" type="file" accept="image/*"></div>
+<div class="actions"><button class="btn primary" id="download">PNG ডাউনলোড</button><button class="btn secondary" id="jpg">JPG ডাউনলোড</button></div>
+<p class="hint">এটি প্রাথমিক ডিজাইন প্রোটোটাইপ। আপলোড করা ছবি এই ব্রাউজারেই ব্যবহার হবে। সাংবাদিক লগইন, অনলাইন টেমপ্লেট ব্যবস্থাপনা ও অ্যাডমিন প্যানেল পরবর্তী ধাপে যুক্ত হবে।</p>
+</div>
+<div><div class="preview-wrap"><div class="canvas-holder"><canvas id="card" width="1080" height="1350"></canvas></div></div><p class="hint">প্রিভিউ স্বয়ংক্রিয়ভাবে আপডেট হবে। ডাউনলোড করা কার্ড 1080 × 1350 পিক্সেল।</p></div>
+</div>
+</section>
+</main>
+<nav><button onclick="window.scrollTo({top:0,behavior:'smooth'})"><b>⌂</b>হোম</button><button onclick="document.getElementById('templates').scrollIntoView({behavior:'smooth'})"><b>▦</b>টেমপ্লেট</button><button onclick="document.getElementById('editor').scrollIntoView({behavior:'smooth'})"><b>＋</b>নতুন কার্ড</button><button onclick="alert('সংরক্ষিত ডিজাইন সুবিধা পরবর্তী সংস্করণে যুক্ত হবে।')"><b>▣</b>আমার ডিজাইন</button><button onclick="alert('প্রোফাইল ও লগইন সুবিধা পরবর্তী সংস্করণে যুক্ত হবে।')"><b>◉</b>প্রোফাইল</button></nav>
+<script>
+const designs=[
+ {name:'ব্রেকিং নিউজ',cat:'ব্রেকিং',style:'red',tag:'BREAKING NEWS',color:'#fff',accent:'#ffd45b'},
+ {name:'প্রিমিয়াম গোল্ড',cat:'জাতীয়',style:'gold',tag:'বিশেষ সংবাদ',color:'#17130a',accent:'#fff0b5'},
+ {name:'জাতীয় সংবাদ',cat:'জাতীয়',style:'blue',tag:'জাতীয় সংবাদ',color:'#fff',accent:'#e9c66c'},
+ {name:'স্থানীয় সংবাদ',cat:'স্থানীয়',style:'light',tag:'স্থানীয় সংবাদ',color:'#171717',accent:'#9a741e'},
+ {name:'খেলার খবর',cat:'খেলাধুলা',style:'dark',tag:'SPORTS UPDATE',color:'#fff',accent:'#e5c46c'},
+ {name:'শোক সংবাদ',cat:'শোক',style:'dark',tag:'শোক সংবাদ',color:'#fff',accent:'#d8d8d8'}
+];
+let selected=0,photo=null,logo=null;
+const $=id=>document.getElementById(id);
+function renderTemplates(cat='সব'){
+ $('templates').innerHTML='';
+ designs.forEach((d,i)=>{if(cat!=='সব'&&d.cat!==cat)return;
+ const b=document.createElement('button');b.className='template'+(selected===i?' selected':'');
+ b.innerHTML=`<div class="thumb ${d.style}"><span class="kicker">${d.tag}</span><span class="photo-placeholder"></span><span class="headline">আপনার সংবাদ শিরোনাম</span><span class="foot">আপনার নিউজ পোর্টাল</span></div><div class="template-name">${d.name}</div><small>ব্যবহার করতে চাপ দিন</small>`;
+ b.onclick=()=>{selected=i;renderTemplates(document.querySelector('.chip.active').dataset.cat);draw()};$('templates').appendChild(b);
+ });
+}
+document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderTemplates(b.dataset.cat)});
+function loadFile(input,cb){input.addEventListener('change',()=>{const f=input.files[0];if(!f)return;const im=new Image();im.onload=()=>{cb(im);draw()};im.src=URL.createObjectURL(f)})}
+loadFile($('photo'),im=>photo=im);loadFile($('logo'),im=>logo=im);
+['headline','summary','reporter','portal'].forEach(id=>$(id).addEventListener('input',draw));
+function wrap(ctx,text,x,y,maxW,lineH,maxLines=4){let words=(text||'').split(/\s+/),line='',n=0;for(let i=0;i<words.length;i++){let test=line?line+' '+words[i]:words[i];if(ctx.measureText(test).width>maxW&&line){ctx.fillText(line,x,y);y+=lineH;line=words[i];n++;if(n>=maxLines-1)break}else line=test}if(line){ctx.fillText(line,x,y);}}
+function draw(){
+ const c=$('card'),ctx=c.getContext('2d'),d=designs[selected],W=c.width,H=c.height;
+ let bg=d.style==='red'?'#8e101a':d.style==='gold'?'#d7b65d':d.style==='blue'?'#103c5c':d.style==='light'?'#f1eee5':'#181818';
+ ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle=d.accent;ctx.fillRect(0,0,W,24);ctx.fillRect(0,H-22,W,22);
+ ctx.fillStyle=d.color;ctx.font='bold 42px sans-serif';ctx.fillText(d.tag,65,105);
+ ctx.fillStyle=d.accent;ctx.fillRect(65,135,250,8);
+ if(photo){let ratio=Math.max(900/photo.width,560/photo.height),w=photo.width*ratio,h=photo.height*ratio;ctx.save();ctx.beginPath();ctx.rect(65,185,950,560);ctx.clip();ctx.drawImage(photo,65+(950-w)/2,185+(560-h)/2,w,h);ctx.restore()}
+ else {ctx.fillStyle=d.style==='light'?'#d8d3c7':'#343434';ctx.fillRect(65,185,950,560);ctx.fillStyle=d.style==='light'?'#777':'#aaa';ctx.font='32px sans-serif';ctx.fillText('সংবাদের ছবি এখানে',365,480)}
+ ctx.fillStyle=d.color;ctx.font='bold 66px sans-serif';wrap(ctx,$('headline').value,65,835,950,82,3);
+ ctx.fillStyle=d.accent;ctx.fillRect(65,1060,950,5);
+ ctx.fillStyle=d.color;ctx.font='34px sans-serif';wrap(ctx,$('summary').value,65,1120,950,48,2);
+ ctx.fillStyle=d.color;ctx.globalAlpha=.9;ctx.font='bold 29px sans-serif';ctx.fillText($('reporter').value,65,1260);
+ if(logo){ctx.drawImage(logo,825,1210,105,80)}
+ ctx.fillStyle=d.color;ctx.font='bold 26px sans-serif';ctx.textAlign='right';ctx.fillText($('portal').value,1015,1310);ctx.textAlign='left';
+}
+function download(type){const a=document.createElement('a');a.download='news-card.'+(type==='image/jpeg'?'jpg':'png');a.href=$('card').toDataURL(type,.94);a.click()}
+$('download').onclick=()=>download('image/png');$('jpg').onclick=()=>download('image/jpeg');
+renderTemplates();draw();
+</script>
+</body></html>
